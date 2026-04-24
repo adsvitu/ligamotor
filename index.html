@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#E50000;
+  --orange2:#FF1A1A;
+  --blue:#FFFFFF;
+  --blue-glow:rgba(255,255,255,0.1);
+  --dark:#030303;
+  --dark2:#080808;
+  --dark3:#0F0F0F;
+  --card:#141414;
+  --border:rgba(255,255,255,0.08);
+  --white:#F5F5F5;
+  --muted:#8A8A8A;
+  --green:#00E676;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:'Barlow',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{
+  background:rgba(8,12,20,0.96);
+  border-bottom:1px solid var(--border);
+  padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  backdrop-filter:blur(8px);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px}
+.logo em{color:var(--orange);font-style:normal}
+.nav-btn{
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:14px;padding:10px 22px;border:none;cursor:pointer;
+  text-transform:uppercase;letter-spacing:1.5px;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  background:var(--dark2);
+  padding:80px 32px 60px;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero::before{
+  content:'';position:absolute;top:0;right:0;
+  width:60%;height:100%;
+  background:radial-gradient(ellipse at 80% 40%,rgba(0,194,255,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,90,0,0.12);border:1px solid rgba(255,90,0,0.35);
+  color:var(--orange2);font-size:12px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;padding:6px 14px;margin-bottom:20px;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,6vw,72px);
+  line-height:0.95;letter-spacing:1px;
+  margin-bottom:18px;
+}
+.hero h1 .hl{color:var(--orange)}
+.hero h1 .hl2{color:var(--blue)}
+.hero-sub{font-size:17px;color:#9FB8CC;max-width:480px;margin-bottom:28px;line-height:1.65}
+.hero-social{display:flex;align-items:center;gap:10px;margin-top:16px}
+.avatars{display:flex}
+.av{width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--orange);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--orange);overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av:first-child{margin-left:0}
+.social-txt{font-size:13px;color:var(--muted);max-width:200px}
+.social-txt strong{color:var(--white)}
+
+/* hero image placeholder */
+.hero-img-area{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-person{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  position:relative;
+  z-index: 10;
+}
+.hero-person::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:35%;
+  background:linear-gradient(to top, var(--dark) 5%, transparent);
+  z-index:12;
+}
+.hero-person img {
+  width: 100%;
+  max-width: 600px;
+  object-fit: contain;
+  display: block;
+}
+.person-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange);position:relative;z-index:1}
+.person-tag{font-size:11px;color:var(--muted);letter-spacing:1px;position:relative;z-index:1}
+.glow-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;border-radius:50%;
+  border:1px solid rgba(0,194,255,0.1);
+  box-shadow:0 0 40px rgba(0,194,255,0.05);
+}
+
+/* floating stat cards */
+.stat-float{
+  position:absolute;background:var(--dark3);border:1px solid var(--border);
+  padding:10px 14px;font-size:12px;
+}
+.stat-float.left{left:-20px;top:30%}
+.stat-float.right{right:-10px;top:55%}
+.stat-float .sf-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--orange);display:block;line-height:1}
+.stat-float .sf-label{color:var(--muted);font-size:11px}
+
+/* ─── PRICE HERO ─── */
+.hero-price{margin:24px 0}
+.price-was{font-size:13px;color:var(--muted);text-decoration:line-through;margin-bottom:4px}
+.price-now{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white)}
+.price-now sup{font-size:28px;vertical-align:top;margin-top:10px;color:var(--muted)}
+.price-now em{font-style:normal;color:var(--orange)}
+.price-tag{font-size:13px;color:var(--muted);margin-top:4px}
+
+.btn-hero{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:18px;padding:18px 40px;
+  text-transform:uppercase;letter-spacing:2px;border:none;cursor:pointer;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition:filter 0.2s,transform 0.1s;
+}
+.btn-hero:hover{filter:brightness(1.15);transform:translateY(-2px)}
+
+/* ─── GARANTIA ─── */
+.garantia{
+  background:var(--dark3);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:56px 32px;
+}
+.garantia-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.garantia-badge{
+  width:160px;height:160px;border-radius:50%;
+  background:linear-gradient(135deg,var(--card),var(--dark2));
+  border:3px solid var(--orange);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px;
+  box-shadow:0 0 40px rgba(255,90,0,0.2);
+}
+.garantia-badge .g-days{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--orange);line-height:1}
+.garantia-badge .g-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.garantia-badge .g-name{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--white);letter-spacing:2px;margin-top:4px}
+.garantia h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,4vw,38px);color:var(--white);margin-bottom:10px}
+.garantia h2 span{color:var(--orange)}
+.garantia p{font-size:16px;color:#8FA8BE;line-height:1.7}
+
+/* ─── PROVA SOCIAL ─── */
+.prova{padding:64px 32px;background:var(--dark2)}
+.section-title{text-align:center;margin-bottom:40px}
+.section-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.section-title h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,44px);line-height:1.1}
+.section-title h2 span{color:var(--blue)}
+.marquee-container {
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  position: relative;
+  display: flex;
+  padding: 40px 0;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  animation: scrollMarquee 25s linear infinite;
+  padding: 0 16px;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes scrollMarquee {
+  to { transform: translateX(calc(-50% - 16px)); }
+}
+.phone-mockup {
+  width: 280px;
+  aspect-ratio: 9/19.5;
+  background: var(--dark3);
+  border: 4px solid #222;
+  border-radius: 36px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.phone-mockup::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 24px;
+  background: #222;
+  border-radius: 12px;
+  z-index: 10;
+}
+.phone-mockup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 32px;
+}
+
+/* ─── PARA QUEM ─── */
+.paraquem{padding:64px 32px;background:var(--dark)}
+.paraquem-inner{max-width:900px;margin:0 auto}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.who-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:24px 20px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.who-card:hover{border-color:rgba(255,90,0,0.4)}
+.who-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--orange),transparent);
+}
+.who-icon{font-size:28px;margin-bottom:12px}
+.who-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:6px}
+.who-desc{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ─── MÓDULOS ─── */
+.modulos{padding:64px 32px;background:var(--dark3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.modulos-inner{max-width:900px;margin:0 auto}
+.mod-grid{display:grid;gap:12px}
+.mod-card{
+  display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;
+  background:var(--card);border:1px solid var(--border);padding:20px 24px;
+  transition:border-color 0.2s,background 0.2s;
+}
+.mod-card:hover{border-color:rgba(255,90,0,0.35);background:rgba(15,26,42,0.9)}
+.mod-num{
+  font-family:'Bebas Neue',sans-serif;font-size:40px;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.mod-info strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px}
+.mod-info span{font-size:13px;color:var(--muted);line-height:1.5}
+.mod-tag{
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:4px 10px;background:rgba(255,90,0,0.1);border:1px solid rgba(255,90,0,0.25);color:var(--orange);
+  white-space:nowrap;align-self:flex-start;
+}
+
+/* ─── BÔNUS ─── */
+.bonus{padding:64px 32px;background:var(--dark2)}
+.bonus-inner{max-width:900px;margin:0 auto}
+.bonus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bonus-card{
+  background:var(--card);
+  border:1px solid rgba(0,194,255,0.2);
+  padding:24px 20px;position:relative;overflow:hidden;
+}
+.bonus-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),transparent);
+}
+.b-tag{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
+.b-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px}
+.b-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.b-val{
+  display:inline-block;
+  background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.25);
+  color:var(--green);font-weight:700;font-size:13px;
+  padding:4px 12px;text-decoration:line-through;opacity:0.7;
+}
+
+/* ─── OFERTA ─── */
+.oferta{padding:64px 32px;background:var(--dark)}
+.oferta-box{
+  max-width:560px;margin:0 auto;
+  background:var(--card);
+  border:1px solid rgba(255,90,0,0.4);
+  padding:40px 36px;
+  position:relative;overflow:hidden;
+}
+.oferta-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--orange),var(--orange2),var(--blue));
+}
+.oferta-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;text-align:center;margin-bottom:24px;color:var(--white)}
+.oferta-list{list-style:none;margin-bottom:28px;display:grid;gap:10px}
+.oferta-list li{display:flex;gap:10px;font-size:15px;color:#9FB8CC;align-items:flex-start}
+.oferta-list li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;margin-top:2px}
+.oferta-list li span{color:var(--orange);font-weight:700}
+.divider{height:1px;background:var(--border);margin:24px 0}
+.oferta-price{text-align:center;margin-bottom:28px}
+.op-was{font-size:14px;color:var(--muted);text-decoration:line-through;margin-bottom:8px}
+.op-now{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:1;color:var(--white)}
+.op-now sup{font-size:32px;vertical-align:top;margin-top:12px;color:var(--muted)}
+.op-now em{font-style:normal;color:var(--orange)}
+.op-inst{font-size:13px;color:var(--muted);margin-top:6px}
+.btn-oferta{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:20px;padding:22px;
+  text-transform:uppercase;letter-spacing:2px;border:none;cursor:pointer;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition:filter 0.2s;
+}
+.btn-oferta:hover{filter:brightness(1.15)}
+.guar-small{
+  margin-top:20px;padding:14px;
+  background:rgba(0,230,118,0.05);border:1px solid rgba(0,230,118,0.15);
+  text-align:center;font-size:13px;color:var(--muted);line-height:1.6;
+}
+.guar-small strong{color:var(--green)}
+
+/* ─── FAQ ─── */
+.faq{padding:64px 32px;background:var(--dark3)}
+.faq-inner{max-width:700px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);padding:18px 0}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;font-weight:700;color:var(--white);
+}
+.faq-arrow{color:var(--orange);font-size:22px;transition:transform 0.2s;flex-shrink:0}
+.faq-a{font-size:15px;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:max-height 0.3s,padding 0.2s}
+.faq-item.open .faq-a{max-height:200px;padding-top:12px}
+.faq-item.open .faq-arrow{transform:rotate(45deg)}
+
+/* ─── FOOTER ─── */
+footer{background:#040608;border-top:1px solid var(--border);padding:32px;text-align:center}
+footer p{font-size:12px;color:#2D3F52;line-height:2}
+footer .flogo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:#2D3F52;margin-bottom:8px}
+footer .flogo em{color:#3D4F62;font-style:normal}
+
+/* ─── STICKY ─── */
+.sticky{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(8,12,20,0.97);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,90,0,0.3);
+  padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  z-index:300;transform:translateY(100%);transition:transform 0.3s;
+}
+.sticky.show{transform:translateY(0)}
+.sticky-txt{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white)}
+.sticky-txt span{color:var(--orange);font-family:'Bebas Neue',sans-serif;font-size:22px}
+.sticky-btn{
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:14px;padding:12px 28px;border:none;cursor:pointer;
+  text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+
+/* responsive */
+@media(max-width:700px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-img-area{display:none}
+  .garantia-inner{grid-template-columns:1fr;text-align:center}
+  .garantia-badge{margin:0 auto}
+  .mod-card{grid-template-columns:48px 1fr;gap:12px}
+  .mod-tag{display:none}
+}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '512124697613095');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=512124697613095&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LIGA O <em>MOTOR</em></div>
+  <button class="nav-btn" onclick="window.location.href='https://pay.hotmart.com/X105541198S'">Quero por R$49</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🏍 Método Para Vendedores e Lojistas</div>
+      <h1>
+        VENDA MOTOS<br>
+        <span class="hl">TODO DIA</span><br>
+        USANDO TRÁFEGO PAGO<br>
+        <span class="hl2">DO ZERO</span>
+      </h1>
+      <p class="hero-sub">Chega de depender de indicação, OLX ou movimento de showroom. Aprenda a criar seu próprio fluxo de leads qualificados — sem agência, sem complicação.</p>
+
+      <div class="hero-price">
+        <div class="price-was">De R$197</div>
+        <div class="price-now"><sup>R$</sup><em>49</em></div>
+        <div class="price-tag">Acesso vitalício · Entrega imediata</div>
+      </div>
+
+      <button class="btn-hero" onclick="window.location.href='https://pay.hotmart.com/X105541198S'">
+        QUERO LIGAR O MOTOR AGORA
+      </button>
+
+      <div class="hero-social" style="margin-top:20px">
+        <div class="avatars">
+          <div class="av"><img src="avatar_1.png" alt="User"></div>
+          <div class="av"><img src="avatar_2.png" alt="User"></div>
+          <div class="av"><img src="avatar_3.png" alt="User"></div>
+        </div>
+        <div class="social-txt">Junte-se a mais de <strong>+400 vendedores</strong></div>
+      </div>
+    </div>
+
+    <div class="hero-img-area">
+      <div class="glow-ring"></div>
+      <div class="hero-person">
+        <img src="images/4.png" alt="Especialista em Tráfego para Motos">
+      </div>
+      <div class="stat-float left">
+        <span class="sf-val">R$0</span>
+        <span class="sf-label">custo p/ começar</span>
+      </div>
+      <div class="stat-float right">
+        <span class="sf-val">10–30</span>
+        <span class="sf-label">leads por dia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="garantia-inner">
+    <div>
+      <div class="garantia-badge">
+        <div class="g-days">7</div>
+        <div class="g-label">dias de</div>
+        <div class="g-name">GARANTIA</div>
+      </div>
+    </div>
+    <div>
+      <h2>GARANTIA <span>MOTOR NO FREIO</span></h2>
+      <p>Se você aplicar o método e não começar a receber leads, basta enviar um e-mail em até 7 dias e devolvemos <strong style="color:var(--white)">100% do seu dinheiro</strong>. Sem burocracia, sem pergunta. Simples assim.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section class="prova">
+  <div class="section-title">
+    <div class="section-label">🔥 Resultados Reais</div>
+    <h2>SERVE PARA <span>LOJISTAS E VENDEDORES</span> PARTICULARES</h2>
+  </div>
+  <div class="marquee-container">
+    <div class="marquee-track">
+      <!-- Set 1 -->
+      <div class="phone-mockup">
+        <img src="images/1.png" alt="Prova WhatsApp 1">
+      </div>
+      <div class="phone-mockup">
+        <img src="images/2.png" alt="Prova WhatsApp 2">
+      </div>
+      <div class="phone-mockup">
+        <img src="images/3.png" alt="Prova WhatsApp 3">
+      </div>
+      <!-- Set 2 (Duplicado para efeito infinito suave) -->
+      <div class="phone-mockup">
+        <img src="images/1.png" alt="Prova WhatsApp 1">
+      </div>
+      <div class="phone-mockup">
+        <img src="images/2.png" alt="Prova WhatsApp 2">
+      </div>
+      <div class="phone-mockup">
+        <img src="images/3.png" alt="Prova WhatsApp 3">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px">
+    <button class="btn-hero" onclick="window.location.href='https://pay.hotmart.com/X105541198S'">QUERO VENDER MAIS RÁPIDO</button>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="paraquem">
+  <div class="paraquem-inner">
+    <div class="section-title">
+      <div class="section-label">Para Quem É</div>
+      <h2>LIGA O MOTOR FOI FEITO <span style="color:var(--orange)">PRA VOCÊ</span> SE...</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">🏪</div>
+        <div class="who-title">Você é Pequeno Lojista</div>
+        <div class="who-desc">Quer atrair clientes sem pagar agência e aprender a gerir o próprio marketing de forma profissional.</div>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">👔</div>
+        <div class="who-title">Você é Vendedor de Loja</div>
+        <div class="who-desc">Quer criar suas próprias campanhas e não depender só da estrutura e do movimento da concessionária.</div>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🔄</div>
+        <div class="who-title">Você é Revendedor Autônomo</div>
+        <div class="who-desc">Compra e vende motos e quer escalar com anúncios que realmente geram lead qualificado todo dia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section class="modulos">
+  <div class="modulos-inner">
+    <div class="section-title">
+      <div class="section-label">O Conteúdo</div>
+      <h2>COMO VOCÊ VAI <span style="color:var(--orange)">VENDER MAIS</span> COM TRÁFEGO PAGO</h2>
+    </div>
+    <div class="mod-grid">
+      <div class="mod-card">
+        <div class="mod-num">01</div>
+        <div class="mod-info">
+          <strong>Fundamentos de Tráfego para Motos</strong>
+          <span>Por que Meta e Google funcionam para moto, como o algoritmo pensa e o que diferencia um anúncio que vende de um que queima dinheiro.</span>
+        </div>
+        <div class="mod-tag">Aula 1</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-num">02</div>
+        <div class="mod-info">
+          <strong>Criando sua Primeira Campanha do Zero</strong>
+          <span>Passo a passo no Meta Ads: objetivo, público, segmentação, criativo e orçamento. Você sai com a campanha no ar.</span>
+        </div>
+        <div class="mod-tag">Aula 2</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-num">03</div>
+        <div class="mod-info">
+          <strong>Copy que Vende Moto</strong>
+          <span>Como escrever o anúncio certo para o público certo. Headline, benefícios, chamada para ação — com exemplos reais do setor.</span>
+        </div>
+        <div class="mod-tag">Aula 3</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-num">04</div>
+        <div class="mod-info">
+          <strong>Criativos que Param o Scroll</strong>
+          <span>Formatos que funcionam (vídeo, foto, carrossel), como gravar um vídeo simples que converte e como testar sem perder dinheiro.</span>
+        </div>
+        <div class="mod-tag">Aula 4</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-num">05</div>
+        <div class="mod-info">
+          <strong>Analisando e Otimizando Resultados</strong>
+          <span>As métricas que importam (CPL, taxa de qualificação, custo por reunião), o que cortar e o que escalar.</span>
+        </div>
+        <div class="mod-tag">Aula 5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus">
+  <div class="bonus-inner">
+    <div class="section-title">
+      <div class="section-label">Bônus Exclusivos</div>
+      <h2>COMPRE LIGA O MOTOR E <span style="color:var(--blue)">RECEBA DE GRAÇA</span></h2>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="b-tag">Bônus 01</div>
+        <div class="b-title">IA para Criar Anúncios</div>
+        <div class="b-desc">Prompts prontos para gerar copy, roteiros de vídeo e variações de criativos com ChatGPT. Em minutos, não horas.</div>
+        <div class="b-val">R$97,00</div>
+      </div>
+      <div class="bonus-card">
+        <div class="b-tag">Bônus 02</div>
+        <div class="b-title">Planilha de Controle de Campanhas</div>
+        <div class="b-desc">Dashboard para acompanhar custo por lead, ROI por campanha e decidir onde colocar mais dinheiro com segurança.</div>
+        <div class="b-val">R$47,00</div>
+      </div>
+      <div class="bonus-card">
+        <div class="b-tag">Bônus 03</div>
+        <div class="b-title">Scripts de Atendimento no WhatsApp</div>
+        <div class="b-desc">Como responder o lead quando ele chega quente, sem perder a venda por demora ou resposta errada.</div>
+        <div class="b-val">R$67,00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <div class="section-title" style="margin-bottom:32px">
+    <div class="section-label">Oferta de Lançamento</div>
+    <h2>O QUE VOCÊ LEVA <span style="color:var(--orange)">HOJE</span></h2>
+  </div>
+  <div class="oferta-box">
+    <div class="oferta-title">LIGA O MOTOR — COMPLETO</div>
+    <ul class="oferta-list">
+      <li>Método completo — <span>5 aulas de tráfego pago do zero</span></li>
+      <li>Copy para anúncios de moto (exemplos reais do setor)</li>
+      <li>Criativos que convertem (vídeo, foto, carrossel)</li>
+      <li>Otimização e análise de resultados passo a passo</li>
+      <li><span>BÔNUS:</span> IA para criar anúncios — prompts prontos</li>
+      <li><span>BÔNUS:</span> Planilha de controle de campanhas</li>
+      <li><span>BÔNUS:</span> Scripts de atendimento no WhatsApp</li>
+      <li>Acesso vitalício + atualizações futuras incluídas</li>
+    </ul>
+    <div class="divider"></div>
+    <div class="oferta-price">
+      <div class="op-was">Valor total: R$258,00 — hoje por apenas:</div>
+      <div class="op-now"><sup>R$</sup><em>49</em></div>
+      <div class="op-inst">ou 2x de R$25,50 no cartão</div>
+    </div>
+    <button class="btn-oferta" onclick="window.location.href='https://pay.hotmart.com/X105541198S'">
+      QUERO LIGAR O MOTOR AGORA
+    </button>
+    <div class="guar-small">
+      <strong>✓ Garantia Motor no Freio — 7 dias.</strong><br>
+      Se não gostar por qualquer motivo, devolvemos 100% do seu dinheiro. Sem perguntas.
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-title">
+      <h2>PERGUNTAS <span style="color:var(--orange)">FREQUENTES</span></h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Preciso ter experiência com anúncios? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Não. O método foi pensado para quem nunca anunciou. Você vai do zero ao primeiro anúncio no ar dentro do próprio curso.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Qual o orçamento mínimo para anunciar? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Você já consegue testar a partir de R$15–20 por dia. O curso ensina como usar cada real de forma estratégica para não desperdiçar.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Funciona para quem vende moto usada também? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Sim. As estratégias se aplicam para novas e usadas. Mostramos como adaptar a mensagem e o público para cada tipo de oferta.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Por quanto tempo terei acesso? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Acesso vitalício. Você acessa quando quiser, quantas vezes precisar, e recebe todas as atualizações futuras sem pagar nada a mais.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">E se eu não gostar? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Garantia Motor no Freio de 7 dias. Se não ficou satisfeito, manda um e-mail e devolvemos 100% do valor. Sem burocracia, sem perguntas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">LIGA O <em>MOTOR</em></div>
+  <p>
+    Produto digital · Entrega imediata via e-mail após confirmação do pagamento<br>
+    © 2025 · Todos os direitos reservados · Adsvitu · Natal/RN<br>
+    Este produto não garante resultados específicos. Os resultados dependem da dedicação e investimento de cada aluno.
+  </p>
+</footer>
+
+<!-- STICKY -->
+<div class="sticky" id="stickyBar">
+  <div class="sticky-txt">Oferta de lançamento — <span>R$49</span> com tudo incluso</div>
+  <button class="sticky-btn" onclick="window.location.href='https://pay.hotmart.com/X105541198S'">Garantir Acesso</button>
+</div>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+});
+const hero=document.querySelector('.hero');
+const bar=document.getElementById('stickyBar');
+new IntersectionObserver(e=>{bar.classList.toggle('show',!e[0].isIntersecting)},{threshold:0}).observe(hero);
+</script>
+</body>
+</html>
